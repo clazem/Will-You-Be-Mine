@@ -1,0 +1,373 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Proposal 💖</title>
+
+    <style>
+
+        *{
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body{
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+
+            background: linear-gradient(135deg,#ff9ec4,#ffcce0);
+            font-family: Arial, Helvetica, sans-serif;
+
+            overflow: hidden;
+            padding: 20px;
+        }
+
+        .container{
+            width: 100%;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .card{
+            position: relative;
+
+            width: 100%;
+            max-width: 420px;
+            height: 550px;
+
+            background-image: url("Image_20260520_014804_794.jpeg");
+            background-size: cover;
+            background-position: center;
+
+            border-radius: 25px;
+            overflow: hidden;
+
+            box-shadow: 0 10px 30px rgba(0,0,0,0.3);
+        }
+
+        .overlay{
+            position: absolute;
+            inset: 0;
+
+            background: rgba(0,0,0,0.35);
+            backdrop-filter: blur(2px);
+        }
+
+        .content{
+            position: relative;
+            z-index: 2;
+
+            height: 100%;
+
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+
+            text-align: center;
+            color: white;
+
+            padding: 30px;
+        }
+
+        h1{
+            font-size: clamp(2rem,5vw,3rem);
+            margin-bottom: 20px;
+            line-height: 1.2;
+        }
+
+        p{
+            font-size: 1rem;
+            line-height: 1.6;
+            margin-bottom: 40px;
+            max-width: 300px;
+        }
+
+        .buttons{
+            display: flex;
+            gap: 20px;
+            flex-wrap: wrap;
+            justify-content: center;
+            align-items: center;
+        }
+
+        button{
+            border: none;
+            padding: 14px 32px;
+            border-radius: 50px;
+
+            font-size: 1rem;
+            font-weight: bold;
+
+            cursor: pointer;
+            transition: 0.3s ease;
+        }
+
+        .yes-btn{
+            background: white;
+            color: #ff4f8b;
+        }
+
+        .yes-btn:hover{
+            transform: scale(1.08);
+        }
+
+        .no-btn{
+            background: rgba(255,255,255,0.2);
+            color: white;
+            border: 2px solid white;
+
+            position: relative;
+        }
+
+        /* POPUP */
+
+        .popup{
+            position: fixed;
+            inset: 0;
+
+            background: rgba(0,0,0,0.5);
+
+            display: none;
+            justify-content: center;
+            align-items: center;
+
+            z-index: 100;
+        }
+
+        .popup-card{
+            position: relative;
+
+            background: white;
+            padding: 40px;
+
+            border-radius: 25px;
+            text-align: center;
+
+            color: #ff4f8b;
+
+            width: 90%;
+            max-width: 350px;
+
+            animation: pop 0.5s ease;
+        }
+
+        .popup-card h2{
+            font-size: 2rem;
+            margin-bottom: 10px;
+        }
+
+        .popup-card p{
+            margin-bottom: 0;
+            color: #444;
+        }
+
+        .close-btn{
+            position: absolute;
+
+            top: 12px;
+            right: 15px;
+
+            border: none;
+            background: transparent;
+
+            font-size: 18px;
+            cursor: pointer;
+
+            color: #ff4f8b;
+        }
+
+        @keyframes pop{
+
+            from{
+                transform: scale(0.5);
+                opacity: 0;
+            }
+
+            to{
+                transform: scale(1);
+                opacity: 1;
+            }
+        }
+
+        /* FLOATING HEARTS */
+
+        .heart{
+            position: fixed;
+            bottom: -20px;
+
+            font-size: 25px;
+
+            animation: floatUp linear forwards;
+
+            z-index: 99;
+        }
+
+        @keyframes floatUp{
+
+            to{
+                transform: translateY(-110vh);
+                opacity: 0;
+            }
+        }
+
+        /* MOBILE */
+
+        @media(max-width:500px){
+
+            .card{
+                height: 500px;
+            }
+
+            h1{
+                font-size: 2rem;
+            }
+
+            p{
+                font-size: 0.95rem;
+            }
+
+            button{
+                width: 120px;
+            }
+        }
+
+    </style>
+</head>
+
+<body>
+
+    <div class="container">
+
+        <div class="card">
+
+            <div class="overlay"></div>
+
+            <div class="content">
+
+                <h1>
+                    Will You Be My Butterfly again? 
+                </h1>
+
+                <p>
+                   Naku na butterfly ne tirigi istavaa?
+                   Haha mathram select cheyake idiot!
+                </p>
+
+                <div class="buttons">
+
+                    <button
+                    class="yes-btn"
+                    onclick="showLove()">
+
+                        Yes 💖
+
+                    </button>
+
+                    <button
+                    class="no-btn"
+                    id="no"
+                    onmouseover="moveButton()"
+                    onclick="moveButton()"
+                    ontouchstart="moveButton()">
+
+                        Haha 😢
+
+                    </button>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </div>
+
+    <!-- POPUP -->
+
+    <div class="popup" id="popup">
+
+        <div class="popup-card">
+
+            <button
+            class="close-btn"
+            onclick="closePopup()">
+
+                ✖
+
+            </button>
+
+            <h2>Yayyyy 💖🦋</h2>
+
+            <p>
+                Oka chance ivvu, Nuv eduste nenu odarche modati vadni avtha, ne kopani ki cheeru navvu avta nee kastam lo nethone untaa, nek kavalsina anni evvadaniki try chesta and I bloody promise prathi roju kotha ga premistha✨- Claze
+            </p>
+
+        </div>
+
+    </div>
+
+    <script>
+
+        function showLove(){
+
+            document
+            .getElementById("popup")
+            .style.display = "flex";
+
+            for(let i=0; i<40; i++){
+
+                let heart =
+                document.createElement("div");
+
+                heart.innerHTML = "💖";
+
+                heart.classList.add("heart");
+
+                heart.style.left =
+                Math.random() * 100 + "vw";
+
+                heart.style.animationDuration =
+                (Math.random() * 3 + 2) + "s";
+
+                document.body.appendChild(heart);
+
+                setTimeout(()=>{
+
+                    heart.remove();
+
+                },5000);
+            }
+        }
+
+        function closePopup(){
+
+            document
+            .getElementById("popup")
+            .style.display = "none";
+        }
+
+        function moveButton(){
+
+            let button =
+            document.getElementById("no");
+
+            let x =
+            Math.random() * 200 - 100;
+
+            let y =
+            Math.random() * 200 - 100;
+
+            button.style.transform =
+            `translate(${x}px, ${y}px)`;
+        }
+
+    </script>
+
+</body>
+</html>
